@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced BMI Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg, #54e7db, #f2ee6d); /* NEW ATTRACTIVE */
+}
+.container{
+    width:500px;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.full{
+    grid-column: span 2;
+}
+label{
+    font-weight:bold;
+    color:#444;
+    font-size:14px;
+}
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+.btn-group{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+.calculate{
+    background:#f0a68d;
+    color:white;
+}
+.calculate:hover{
+    background:#d8715a;
+}
+.clear{
+    background:#ddd;
+}
+.clear:hover{
+    background:#bbb;
+}
+.result{
+    margin-top:20px;
+    padding:15px;
+    border-radius:12px;
+    display:none;
+    font-size:15px;
+}
+.underweight{ background:#ffe0e0; }
+.normal{ background:#e0ffe5; }
+.overweight{ background:#fff4cc; }
+.obese{ background:#ffd6cc; }
+
+.recommend{
+    margin-top:10px;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>⚖ BMI Calculator</h2>
+
+    <div class="form-grid">
+
+        <div>
+            <label>Age</label>
+            <input type="number" id="age">
+        </div>
+
+        <div>
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+        </div>
+        <div>
+            <label>Height (cm)</label>
+            <input type="number" id="height">
+        </div>
+        <div>
+            <label>Weight (kg)</label>
+            <input type="number" id="weight">
+        </div>
+
+        <div class="btn-group full">
+            <button class="calculate" onclick="calculateBMI()">Calculate</button>
+            <button class="clear" onclick="clearForm()">Clear</button>
+        </div>
+
+    </div>
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+function calculateBMI(){
+    let age = document.getElementById("age").value;
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+    let gender = document.getElementById("gender").value;
+    let resultBox = document.getElementById("result");
+
+    if(age === "" || height === "" || weight === "" || gender === ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    height = height / 100;
+    let bmi = (weight / (height * height)).toFixed(2);
+    let category = "";
+    let className = "";
+    let recommendation = "";
+    if(bmi < 18.5){
+        category = "Underweight";
+        className = "underweight";
+        recommendation = "Consult a doctor or nutritionist. Increase healthy calorie intake.";
+    }
+    else if(bmi < 24.9){
+        category = "Normal";
+        className = "normal";
+        recommendation = "Great! Maintain a balanced diet and regular exercise.";
+    }
+    else if(bmi < 29.9){
+        category = "Overweight";
+        className = "overweight";
+        recommendation = "Exercise regularly and manage your diet. Doctor advice may help.";
+    }
+    else{
+        category = "Obese";
+        className = "obese";
+        recommendation = "Strongly recommended to consult a doctor for proper guidance.";
+    }
+    resultBox.style.display = "block";
+    resultBox.className = "result " + className;
+    resultBox.innerHTML = `
+        <b>Age:</b> ${age} <br>
+        <b>Gender:</b> ${gender} <br>
+        <b>BMI:</b> ${bmi} <br>
+        <b>Category:</b> ${category}
+        <div class="recommend"><b>Recommendation:</b> ${recommendation}</div>
+    `;
+}
+function clearForm(){
+    document.getElementById("age").value = "";
+    document.getElementById("height").value = "";
+    document.getElementById("weight").value = "";
+    document.getElementById("gender").value = "";
+    let resultBox = document.getElementById("result");
+    resultBox.style.display = "none";
+}
+</script>
+</body>
+</html>
